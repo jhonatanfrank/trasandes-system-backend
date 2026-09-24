@@ -74,7 +74,6 @@ Route::group(['middleware' => ['auth:api']], function () {
     // DRIVERS
     // =========================
     Route::prefix('drivers')->group(function () {
-
         Route::get('/', [DriverController::class, 'index'])->middleware('permission:list_driver');
         Route::get('/all', [DriverController::class, 'index_all'])->middleware('permission:list_driver_all');
         Route::post('/', [DriverController::class, 'store'])->middleware('permission:create_driver');
@@ -87,7 +86,6 @@ Route::group(['middleware' => ['auth:api']], function () {
     // TRIPS
     // =========================
     Route::prefix('trips')->group(function () {
-
         Route::get('/', [TripController::class, 'index'])->middleware('permission:list_trip');
         Route::get('/all', [TripController::class, 'index_all'])->middleware('permission:list_trip_all');
         Route::post('/', [TripController::class, 'store'])->middleware('permission:create_trip');

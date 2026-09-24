@@ -85,7 +85,6 @@ class RoleController extends Controller
             ],
         ]);
     }
-
     public function show($id)
     {
         $role = Role::with('permissions')->findOrFail($id);
@@ -121,6 +120,12 @@ class RoleController extends Controller
     public function update(Request $request, string $id)
     {
         $role = Role::findOrFail($id);
+        if ($role->name === 'Super-Admin') {
+            return response()->json([
+                'success' => false,
+                'message' => 'El rol Super-Admin no puede ser modificado.'
+            ], 403);
+        }
         $role->update(['name' => $request->name]);
         $role->syncPermissions($request->permissions);
 
@@ -140,6 +145,12 @@ class RoleController extends Controller
     public function destroy(string $id)
     {
         $role = Role::findOrFail($id);
+        if ($role->name === 'Super-Admin') {
+            return response()->json([
+                'success' => false,
+                'message' => 'El rol Super-Admin no puede ser eliminado.'
+            ], 403);
+        }
         $role->delete();
 
         return response()->json([

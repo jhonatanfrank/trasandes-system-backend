@@ -65,7 +65,8 @@ class CarBodyController extends Controller
                 'max:7',
                 'regex:/^[A-Za-z0-9]+$/',
                 Rule::unique('car_bodies', 'placa') // 🔥 incluye soft deletes
-            ]
+            ],
+            'imagen' => 'nullable|image|mimes:jpg,jpeg,png|max:2048'
         ]);
 
         if ($validator->fails()) {
@@ -76,12 +77,19 @@ class CarBodyController extends Controller
             ], 422);
         }
 
-        $carBody = CarBody::create($request->only([
-            'placa',
-            'capacidad',
-            'descripcion',
-            'estado_carbody'
-        ]));
+        $imagenPath = null;
+
+        if ($request->hasFile('imagen')) {
+            $imagenPath = $request->file('imagen')->store('car_bodies', 'public');
+        }
+
+        $carBody = CarBody::create([
+            'placa' => $request->placa,
+            'capacidad' => $request->capacidad,
+            'descripcion' => $request->descripcion,
+            'estado_carbody' => $request->estado_carbody,
+            'imagen' => $imagenPath,
+        ]);
 
         return response()->json([
             'success' => true,
@@ -137,7 +145,7 @@ class CarBodyController extends Controller
             'data' => $carBody
         ]);
     }
-    
+
     public function destroy($id)
     {
         $carBody = CarBody::findOrFail($id);

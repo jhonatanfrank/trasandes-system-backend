@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('placa')->unique();
             $table->integer('capacidad')->nullable();
             $table->text('descripcion')->nullable();
+            $table->text('imagen')->nullable();
             $table->enum('estado_carbody', ['Activo', 'Inactivo']);
             $table->timestamps();
             $table->softDeletes();

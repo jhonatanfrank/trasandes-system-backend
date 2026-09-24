@@ -17,7 +17,8 @@ class CarBody extends Model
         'placa',
         'capacidad',
         'estado_carbody',
-        'descripcion'
+        'descripcion',
+        'imagen',
     ];
 
     /**
